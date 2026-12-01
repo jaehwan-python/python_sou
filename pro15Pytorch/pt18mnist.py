@@ -59,6 +59,7 @@ y_train = y[:60000]
 x_test = x[60000:]
 y_test = y[60000:]
 print(x_train.shape, y_train.shape, x_test.shape, y_test.shape)
+# 이미 기존 자료가 열로써 train용 test용을 구분해두었기 때문에 우리가 굳이 train / test split을 해줄 필요가 없다.
 
 """
 # 시각화

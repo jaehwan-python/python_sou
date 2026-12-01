@@ -11,7 +11,7 @@
 # 하드웨어 호환성 : CUDA(NVIDA GPU), ROCm, MPS등 다양한 가속환경을 지원한다.
 
 # Perceptron과 mlp의 개념을 알아야 한다!!
-# Perceptron :
+# Perceptron : 
 # mlp(multi layer perceptron)
 
 # 모듈 설치
@@ -189,7 +189,7 @@ print(torch.normal(mean=0.0, std=1.0, size=[3]))
 print()
 
 print("**GPU 텐서와 numpy배열에서 알아야 할 점**")
-# "GPU 텐서"는 GPU에서 '병렬 연산'과 '자동 미분'을 수행하는 다차원 배열이며, NumPy 배열은 주로 CPU 메모리에서 동작하는 과학 계산용 배열입니다.
+# "GPU 텐서"는 GPU에서 '병렬 연산'과 '자동 미분'을 수행하는 다차원 배열이며, NumPy 배열은  주로 CPU 메모리에서동작하는 과학 계산용 배열입니다.
 # 실무에서 함께 다룰 때 꼭 알아야 할 핵심 사항은 다음과 같습니다.
 
 # 1. 장치(Device) 일치와 변환 규칙
