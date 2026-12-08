@@ -11,14 +11,20 @@
 # 하드웨어 호환성 : CUDA(NVIDA GPU), ROCm, MPS등 다양한 가속환경을 지원한다.
 
 # Perceptron과 mlp의 개념을 알아야 한다!!
-# Perceptron : 
-# mlp(multi layer perceptron)
+# Perceptron : 입력에 가중치를 곱해 더한 뒤 활성화 함수로 출력을 결정하는 단일 인공 뉴런. 단층 퍼셉트론은 선형 분류에 사용된다.
+# mlp(multi layer perceptron) : 입력층, 하나 이상의 은닉층, 출력층으로 구성된 다층 퍼셉트론. 비선형 활성화 함수를 사용해 복잡한 패턴을 학습한다.
 
 # 모듈 설치
 # pip install torch torchvision torchaudio
 # pip install tensorflow
 
 # Tensor  ->  Numpy 차이 : 형변환 -> Tensor값 변경  ->  in-place연산  ->  난수 흐름
+# scalar -> 0차원 텐서
+# vector -> 1차원 텐서
+# matrix -> 2차원 텐서
+# tensor -> 다차원 텐서
+
+# scalar  ->  vector  ->  matrix(다차원) - nd.array / torch.tensor
 
 import numpy as np
 import torch
