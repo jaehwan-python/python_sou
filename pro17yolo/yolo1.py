@@ -9,8 +9,10 @@
 # 1. 입력 이미지를 격차 형태로 나눈다.
 # 2. 각 격자 셀이 물체의 중심 위치, 경계 상자 좌표, 신뢰도, 클래스 확률을 예측한다.
 # 3. 예측된 경계 상자 중 신뢰도가 높은 것(IOU)들을 선택하고, 비최대 억제(Non-Maximum Suppression, NMS)를 통해 중복된 상자를 제거한다.  
-# 4. IOU(Intersection over Union) : 예측된 경계 상자와 실제 경계 상자 간의 겹치는 영역을 계산하여, 겹치는 정도를 나타내는 지표 -> IOU = 이미지와 격자가 겹치는 부분 / 이미지의 전체 면적
-#                                   만약 IOU가 0.5 이상이면, 예측된 경계 상자가 실제 경계 상자와 충분히 겹친다고 판단하여, 해당 예측을 올바른 것으로 간주 = IOU값이 크면 이미지 Detection을 잘한 것이다.
+# 4. IOU(Intersection over Union) : 예측된 경계 상자와 실제 경계 상자 간의 겹치는 영역을 계산하여, 겹치는 정도를 나타내는 지표
+#                                    -> IOU = 이미지와 격자가 겹치는 부분 / 이미지의 전체 면적
+#                                   만약 IOU가 0.5 이상이면, 예측된 경계 상자가 실제 경계 상자와 충분히 겹친다고 판단하여, 해당 예측을 올바른 것으로 간주 
+#                                   = IOU값이 크면 이미지 Detection을 잘한 것이다.
 
 # [Key Word]  =>  YOLO, 객체 탐지, Bounding Box, IOU, NMS, Confusion Matrix, Precision, Recall, AP, mAP, Precision-Recall Curve
 # IOU : 이미지에서 Bounding Box를 예측할 때, 예측된 Bounding Box와 실제 Bounding Box가 얼마나 겹치는지를 나타내는 지표 -> 1에 가까울수록 이미지 감지를 잘 한 모델이다
@@ -21,7 +23,7 @@
 # Precision(정밀도) = TP / (TP + FP) 
 
 # Confusion Matrix(오차행렬표)
-#                                 <Model 예측값>
+#                                     <Model 예측값>
 #                              True                    False 
 # <실제값>    True    |   True Positive(TP)  |   False Positive(FP)  |
 #            False    |  False Negative(FN)  |   True Negative(TN)   |
@@ -114,9 +116,9 @@ print()
 
 # 모델 성능 지표 알아보기 
 # IOU 계산 코드 : torchvision.ops.box_iou() 함수를 사용하면 간단하게 계산 가능
-# 실제의 Bounding Box 좌표 : [x1, y1, x2, y2] 
-# 예측된 Bounding Box 좌표 : [x1, y1, x2, y2] 
-# 점 4개가 있는 이유
+# -> 실제의 Bounding Box 좌표 : [x1, y1, x2, y2] x1, y1의 좌표는 왼쪽 위 / x2, y2의 좌표는 오른쪽 아래
+# -> 예측된 Bounding Box 좌표 : [x1, y1, x2, y2] 
+# 점 '4개'가 있는 이유
 # 이미지 왼쪽 위 (0, 0)
 #       ─────────────────────→ x
 #      │
@@ -141,13 +143,13 @@ pred_box = torch.tensor([[150, 150, 250, 250]])  # 예측된 Bounding Box 좌표
 iou = box_iou(true_box, pred_box)
 print('IOU(Intersection over Union : 교집합 영역 / 합집합 영역) : ', iou)
 # 교집합 넓이 = 예측 박스 넓이
-#             = (250−150) × (250−150) = 10,000
+#            = (250−150) × (250−150) = 10,000
 
 # 합집합 넓이 = 정답 박스 넓이
-#             = (400−50) × (350−40) = 108,500
+#            = (400−50)  ×  (350−40) = 108,500
 
 # IoU = 10,000 / 108,500 ≈ 0.0922 (9.22%)
-# 즉, 해당 이미지를 강아지라고 탐지한 확률이 9.22%이므로 우리가 위에서 설정한 신뢰도 25%에 못미친다. 버린다
+# 즉, 해당 이미지를 강아지라고 탐지한 확률이 9.22%이므로 우리가 위에서 설정한 신뢰도 25%에 못미친다. 버린다!
 # 이런 식으로 DeepLearning을 활용하여 이미지의 어디 부분이 가장 잘 설명하는지(IOU값이 높은지) 찾는다.
 
 # YOLO 모델의 mAP 확인 : model.val()를 이용해 모델 성능 평가
@@ -160,4 +162,58 @@ print('mAP@75 : ', metrics.box.map75)   # IOU 0.75 기준 mAP : 0.6413 = 약 64.
 print('mAP@50:95 : ', metrics.box.map)  # IOU 0.50 ~ 0.95 기준 mAP : 0.6355 = 약 63.6%
 # YOLO 11나노 모델의 mAP이다 
 
+# <이미지 탐지 원리>
+# 1. 원본 이미지
+# 2. Localization
+# 3. IOU를 이용하여 신뢰도가 가장 높은 Bounding Box빼고 모두 버린다.
+# 4. Classification -> 몇 명? 누구? 사람? 동물? 등을 판단
+
+# <자료 유형>
+# 텍스트 -> NLP
+# 이미지 -> CNN / YOLO
+# 사운드 ->  ...
+
+# 1209 수업 ---------------------------------------------------------------------------------------
+# 감지된 이미지에 박스 채우기
+image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
+# Heigh Weight Channel을 Channel Height Weight 순서로 바꾼야 한다
+dog_detected = False
+
+for result in results:
+    try:
+        for box in result: # 감지된 객체들의 Bounding Box.
+            print(box)
+            x1, y1, x2, y2 = map(int, box.xyxy)
+            print(x1, y1, x2, y2)
+
+            label = result.names[int(box.cls[0])] # 감지된 객체 클래스명 얻기
+            print(label)
+            print('box의 신뢴도는 : ', box.conf[0]) # 신뢰도에 충족하는 만족도 값을 넣는다.
+            confidence = box.conf[0].item
+
+            if label == 'dog' and confidence > 0.4:
+                dog_detected = True
+
+            # 박스 그리기
+            cv2.rectangle(image, (x1, y1), (x2, y2),(0, 255, 0))
+
+    except Exception as e:
+        print(f"Error Processing results : {e}")
+
+# YOLO는 한 개의 박스(box)에 대해 크게 두 가지를 예측한다:
+# 1) Objectness Score :  이 박스 안에 “물체가 있을 확률”.  범위: 0 ~ 1
+#    예: 0.9 → 90% 확률로 뭔가 물체가 있음
+# 2) Class Probability Distribution :  그 물체가 어떤 클래스인지의 확률 분포
+#    softmax나 sigmoid를 통해 각 클래스별 확률을 출력
+#    예: {dog: 0.8, cat: 0.15, person: 0.05}
+
+# 간단히 말해 YOLO의 confidence = Objectness × Class probability로 계산한다.
+#   - objectness → 이 위치에 물체가 있을 가능성
+#   - class prob → 그것이 특정 클래스일 가능성
+
+#   이 두 개를 곱해 최종 confidence가 출력됨
+
+plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+plt.axis('off')
+plt.show()
 
